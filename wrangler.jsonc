@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers config: serves the built static site from dist/.
+  // "name" must match the Worker/project name you chose in the Cloudflare dashboard.
+  "name": "ahmad-soliman-cv-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
