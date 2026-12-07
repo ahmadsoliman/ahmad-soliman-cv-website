@@ -64,6 +64,7 @@
   p { text-wrap: pretty; }
   ::selection { background: var(--accent); color: var(--accent-ink); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  [tabindex='-1']:focus { outline: none; }
   a { color: inherit; }
 }
 
