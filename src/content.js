@@ -14,15 +14,15 @@
 export const site = {
   // Set this to your real domain once you have it (used for canonical URL,
   // Open Graph and sitemap). Example: 'https://ahmadsoliman.dev'
-  url: '',
+  url: 'https://ahmadsoliman.site',
   lang: 'en',
   title: 'Ahmad Soliman · Senior Full-Stack & AI Engineer',
   description:
     'Senior Full-Stack & AI Engineer in Cairo (remote, US/EU overlap). I build LLM products, RAG systems and workflow automation that real businesses run on.',
   // Files in /public. Replace them with your own (keep the same names).
-  photo: '/photo.jpg',
+  photo: '/photo.webp',
   cvPdf: '/Ahmad_Soliman_CV_2027.pdf',
-}
+};
 
 export const person = {
   firstName: 'Ahmad',
@@ -35,28 +35,67 @@ export const person = {
   location: 'Cairo, Egypt',
   availability: 'Remote · US/EU time-zone overlap',
   email: 'ahmadadel92@gmail.com',
-  stack: ['TypeScript', 'React', 'Next.js', 'Python', 'PostgreSQL', 'RAG', 'n8n'],
-  links: [
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/ahmad-adel-soliman', text: 'ahmad-adel-soliman' },
-    { label: 'GitHub', href: 'https://github.com/ahmadsoliman', text: 'ahmadsoliman' },
-    { label: 'Toptal', href: 'https://www.toptal.com/resume/ahmad-soliman', text: 'ahmad-soliman' },
+  stack: [
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Python',
+    'PostgreSQL',
+    'RAG',
+    'n8n',
   ],
-}
+  links: [
+    {
+      label: 'LinkedIn',
+      href: 'https://linkedin.com/in/ahmad-adel-soliman',
+      text: 'ahmad-adel-soliman',
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/ahmadsoliman',
+      text: 'ahmadsoliman',
+    },
+  ],
+};
 
 /** Big numbers in the "At a glance" grid. */
 export const stats = [
-  { value: '10+', label: 'years shipping production React, Next.js, TypeScript, Python and PostgreSQL' },
-  { value: '3h → 5m', label: 'deal-to-lender matching time after the client portal I built for a $2B+ advisory firm' },
-  { value: '5×', label: 'faster AI chatbot responses (40s+ to under 8s) by reworking agents, prompts and caching' },
-  { value: '95%+', label: 'success rate held across 10+ business-critical n8n workflows with alerts and recovery' },
-  { value: '10×', label: 'faster client outreach drafting (20 min to 2) with data-grounded AI email drafts' },
-  { value: '30 → 70%', label: 'completed article interviews after I restructured the agent workflows' },
-]
+  {
+    value: '10+',
+    label:
+      'years shipping production React, Next.js, TypeScript, Python and PostgreSQL',
+  },
+  {
+    value: '3h → 5m',
+    label:
+      'deal-to-lender matching time after the client portal I built for a $2B+ advisory firm',
+  },
+  {
+    value: '5×',
+    label:
+      'faster AI chatbot responses (40s+ to under 8s) by reworking agents, prompts and caching',
+  },
+  {
+    value: '95%+',
+    label:
+      'success rate held across 10+ business-critical n8n workflows with alerts and recovery',
+  },
+  {
+    value: '10×',
+    label:
+      'faster client outreach drafting (20 min to 2) with data-grounded AI email drafts',
+  },
+  {
+    value: '30 → 70%',
+    label:
+      'completed article interviews after I restructured the agent workflows',
+  },
+];
 
 export const profile = [
   'Full-stack engineer who ships LLM products for real businesses and proves they work. As sole technical lead for a $2B+ capital advisory firm, I sat down with the founders to map how deals actually move, then built the client portal, a RAG chatbot and n8n automations that cut lender matching from hours to under 5 minutes.',
   'Four-plus years grading frontier coding agents’ output means I know where LLMs fail before users do, so evaluation and monitoring go in from day one. Behind that: ten-plus years of production React, Next.js, TypeScript, Python and PostgreSQL, and the habit of owning a problem from the first stakeholder call to production support without waiting for a spec.',
-]
+];
 
 /** Work history, newest first. */
 export const experience = [
@@ -74,7 +113,15 @@ export const experience = [
       'Cut outreach drafting from <strong>20+ to 2 minutes</strong> per email with AI drafts grounded in client and deal data, saved to Gmail for review.',
       'Shipped passwordless login (Supabase Auth) and a Storyblok CMS website so the team publishes without developers.',
     ],
-    stack: ['Supabase', 'PostgreSQL', 'n8n', 'OpenAI', 'WeWeb', 'Storyblok', 'Pipedrive'],
+    stack: [
+      'Supabase',
+      'PostgreSQL',
+      'n8n',
+      'OpenAI',
+      'WeWeb',
+      'Storyblok',
+      'Pipedrive',
+    ],
   },
   {
     role: 'Senior Full-Stack Developer & Product Owner',
@@ -160,34 +207,93 @@ export const experience = [
     ],
     stack: ['Python'],
   },
-]
+];
 
 export const skills = [
   {
     group: 'AI & LLM',
-    items: ['OpenAI', 'Anthropic Claude', 'Gemini', 'Perplexity', 'RAG', 'Embeddings', 'Vector search', 'AI agents', 'PydanticAI', 'Prompt engineering', 'LLM evaluation & monitoring'],
+    items: [
+      'OpenAI',
+      'Anthropic Claude',
+      'Gemini',
+      'Perplexity',
+      'RAG',
+      'Embeddings',
+      'Vector search',
+      'AI agents',
+      'PydanticAI',
+      'Prompt engineering',
+      'LLM evaluation & monitoring',
+    ],
   },
   {
     group: 'Full-stack',
-    items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'React', 'Next.js', 'Node.js', 'FastAPI', 'Flask', 'REST', 'GraphQL'],
+    items: [
+      'TypeScript',
+      'JavaScript',
+      'Python',
+      'SQL',
+      'React',
+      'Next.js',
+      'Node.js',
+      'FastAPI',
+      'Flask',
+      'REST',
+      'GraphQL',
+    ],
   },
   {
     group: 'Data & cloud',
-    items: ['PostgreSQL', 'Supabase', 'MongoDB', 'Redis', 'AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes', 'CI/CD'],
+    items: [
+      'PostgreSQL',
+      'Supabase',
+      'MongoDB',
+      'Redis',
+      'AWS',
+      'GCP',
+      'Azure',
+      'Docker',
+      'Kubernetes',
+      'CI/CD',
+    ],
   },
   {
     group: 'Automation',
-    items: ['n8n', 'Make', 'Zapier', 'Airtable', 'Pipedrive', 'Gmail API', 'Slack API'],
+    items: [
+      'n8n',
+      'Make',
+      'Zapier',
+      'Airtable',
+      'Pipedrive',
+      'Gmail API',
+      'Slack API',
+    ],
   },
   {
     group: 'Also',
-    items: ['Angular', '.NET Core', 'React Native', 'Tailwind CSS', 'Sanity.io', 'Storyblok', 'Jest', 'Cypress', 'Pytest'],
+    items: [
+      'Angular',
+      '.NET Core',
+      'React Native',
+      'Tailwind CSS',
+      'Sanity.io',
+      'Storyblok',
+      'Jest',
+      'Cypress',
+      'Pytest',
+    ],
   },
   {
     group: 'Ways of working',
-    items: ['Stakeholder discovery', 'Requirements gathering', 'Rapid prototyping', 'Product ownership', 'Production support'],
+    items: [
+      'Stakeholder discovery',
+      'Requirements gathering',
+      'Rapid prototyping',
+      'Product ownership',
+      'Production support',
+    ],
   },
-]
+];
 
 export const projects = [
   {
@@ -234,7 +340,7 @@ export const projects = [
       'Multi-tenant e-commerce platform where merchants register, configure stores, manage products and pick themes.',
     stack: ['Django', 'AngularJS'],
   },
-]
+];
 
 export const education = [
   {
@@ -252,20 +358,20 @@ export const education = [
     period: '2010',
     details: ['A* in 9 subjects; ranked top in Egypt in A-Level Mathematics.'],
   },
-]
+];
 
 export const certifications = [
-  { name: 'Frontend Developer (React)', issuer: 'HackerRank', year: '2023' },
-]
+  // { name: 'Frontend Developer (React)', issuer: 'HackerRank', year: '2023' },
+];
 
 export const languages = [
   { name: 'English', level: 'Full professional' },
   { name: 'Arabic', level: 'Native' },
   { name: 'Spanish', level: 'Limited working' },
   { name: 'German', level: 'Elementary' },
-]
+];
 
 export const contact = {
   heading: 'Let’s build something that works.',
   text: 'Open to senior full-stack and AI engineering roles, remote with US/EU overlap. The fastest way to reach me is email.',
-}
+};

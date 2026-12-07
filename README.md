@@ -13,7 +13,7 @@ Save the file and the dev server reloads.
 | To change…            | Edit                                                     |
 | --------------------- | -------------------------------------------------------- |
 | Text / jobs / skills  | `src/content.js`                                         |
-| Your photo            | replace `public/photo.jpg` (portrait, 4:5, ~560×700)     |
+| Your photo            | replace `public/photo.webp` (portrait, 4:5, ~560×700)     |
 | The downloadable CV   | replace `public/Ahmad_Soliman_CV_2027.pdf` (keep the name, or update `site.cvPdf`) |
 | Colors (light & dark) | CSS variables at the top of `src/style.css`              |
 | Layout / markup       | `src/render.js`                                          |

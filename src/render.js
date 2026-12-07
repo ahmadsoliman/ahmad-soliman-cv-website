@@ -6,10 +6,16 @@
  */
 
 const esc = (s = '') =>
-  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ],
+  );
 
 // Bullets/descriptions may contain trusted inline HTML from content.js.
-const rich = (s = '') => s
+const rich = (s = '') => s;
 
 const icon = {
   download:
@@ -20,29 +26,34 @@ const icon = {
   pin: '<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
   sun: '<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 icon-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   moon: '<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 icon-moon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-}
+};
 
-const chips = (items, cls = 'chip') => items.map((t) => `<li class="${cls}">${esc(t)}</li>`).join('')
+const chips = (items, cls = 'chip') =>
+  items.map((t) => `<li class="${cls}">${esc(t)}</li>`).join('');
 
 const sectionHead = (n, id, title) => `
   <header class="section-head reveal">
     <span class="section-num" aria-hidden="true">${String(n).padStart(2, '0')}</span>
     <h2 id="${id}-title" class="section-title">${esc(title)}</h2>
-  </header>`
+  </header>`;
 
 export function renderHead(c) {
-  const { site, person } = c
-  const url = site.url ? site.url.replace(/\/$/, '') : ''
+  const { site, person } = c;
+  const url = site.url ? site.url.replace(/\/$/, '') : '';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: `${person.firstName} ${person.lastName}`,
     jobTitle: person.role,
     email: `mailto:${person.email}`,
-    address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Cairo',
+      addressCountry: 'EG',
+    },
     sameAs: person.links.map((l) => l.href),
     ...(url && { url }),
-  }
+  };
   return `
     <title>${esc(site.title)}</title>
     <meta name="description" content="${esc(site.description)}" />
@@ -53,12 +64,24 @@ export function renderHead(c) {
     <meta property="og:description" content="${esc(site.description)}" />
     ${url ? `<meta property="og:url" content="${url}/" /><meta property="og:image" content="${url}${site.photo}" />` : ''}
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
+    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
 }
 
 export function renderBody(c) {
-  const { site, person, stats, profile, experience, skills, projects, education, certifications, languages, contact } = c
-  const fullName = `${person.firstName} ${person.lastName}`
+  const {
+    site,
+    person,
+    stats,
+    profile,
+    experience,
+    skills,
+    projects,
+    education,
+    certifications,
+    languages,
+    contact,
+  } = c;
+  const fullName = `${person.firstName} ${person.lastName}`;
   const nav = [
     ['profile', 'Profile'],
     ['experience', 'Experience'],
@@ -66,7 +89,7 @@ export function renderBody(c) {
     ['projects', 'Projects'],
     ['education', 'Education'],
     ['contact', 'Contact'],
-  ]
+  ];
 
   return `
 <a href="#main" class="skip-link">Skip to content</a>
@@ -191,7 +214,9 @@ export function renderBody(c) {
         <li class="project reveal">
           <p class="project-meta"><span>${esc(p.context)}</span><span>${esc(p.period)}</span></p>
           <h3 class="project-name">${
-            p.href ? `<a class="stretched" href="${p.href}" rel="noopener">${esc(p.name)}${icon.arrow}</a>` : esc(p.name)
+            p.href
+              ? `<a class="stretched" href="${p.href}" rel="noopener">${esc(p.name)}${icon.arrow}</a>`
+              : esc(p.name)
           }</h3>
           <p class="project-desc">${rich(p.description)}</p>
           <ul class="chips mt-auto" aria-label="Technologies">${chips(p.stack)}</ul>
@@ -218,10 +243,10 @@ export function renderBody(c) {
           .join('')}
       </div>
       <div class="mini-grid reveal">
-        <div>
+        <!-- <div>
           <h3 class="eyebrow mb-3">Certifications</h3>
           <ul class="mini-list">${certifications.map((x) => `<li><span>${esc(x.name)}</span><span class="text-muted">${esc(x.issuer)} · ${esc(x.year)}</span></li>`).join('')}</ul>
-        </div>
+        </div> --> 
         <div>
           <h3 class="eyebrow mb-3">Languages</h3>
           <ul class="mini-list">${languages.map((x) => `<li><span>${esc(x.name)}</span><span class="text-muted">${esc(x.level)}</span></li>`).join('')}</ul>
@@ -248,5 +273,5 @@ export function renderBody(c) {
 <footer class="shell footer">
   <p>© ${new Date().getFullYear()} ${esc(fullName)}</p>
   <a class="link" href="#top">Back to top</a>
-</footer>`
+</footer>`;
 }
