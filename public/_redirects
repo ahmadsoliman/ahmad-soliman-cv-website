@@ -1,0 +1,3 @@
+# Cloudflare static-asset redirects (applied before files are served).
+# photo.jpg was replaced by photo.webp; send old links and Google there.
+/photo.jpg /photo.webp 301

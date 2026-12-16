@@ -41,6 +41,15 @@ Requires Node 20+.
    `sitemap.xml` use it.
 
 `public/_headers` sets long-term caching for hashed assets and basic security headers.
+`public/_redirects` holds redirects for files that moved (for example `photo.jpg` → `photo.webp`).
+
+**Redirect www to the main domain.** If `www.` is also attached to the Worker, it serves
+an exact copy of the site, which Google reports as duplicates. Add a redirect in the
+Cloudflare dashboard (domain → Rules → Redirect Rules → *Redirect from WWW to root*
+template), with status 301, so `https://www.ahmadsoliman.site/*` goes to
+`https://ahmadsoliman.site/${1}` with the query string kept. This is done in the dashboard
+rather than in code because a Worker script that runs first would bypass `_headers` and
+`_redirects`.
 
 Any other static host works too: upload the `dist/` folder.
 

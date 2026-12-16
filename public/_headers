@@ -12,5 +12,10 @@
   Cache-Control: public, max-age=3600
   Content-Disposition: attachment; filename="Ahmad_Soliman_CV_2027.pdf"
 
+# PDFs can't carry a <link rel="canonical"> tag, so send it as a header.
+# Tells Google the apex URL is the one to index (not www or http copies).
+/Ahmad_Soliman_CV_2027.pdf
+  Link: <https://ahmadsoliman.site/Ahmad_Soliman_CV_2027.pdf>; rel="canonical"
+
 /photo.webp
   Cache-Control: public, max-age=86400
