@@ -41,6 +41,13 @@ Requires Node 20+.
    `sitemap.xml` use it.
 
 `public/_headers` sets long-term caching for hashed assets and basic security headers.
+`public/_redirects` holds redirects for files that moved (for example `photo.jpg` → `photo.webp`).
+
+**www redirect.** `www.ahmadsoliman.site` is not served by this Worker: it has a proxied
+`AAAA 100::` DNS record and a Cloudflare Redirect Rule that sends it to
+`https://ahmadsoliman.site` with a 301. Keep it that way rather than attaching `www` to the
+Worker, which would serve a duplicate copy of the site. (It isn't done in Worker code
+because a script that runs first would bypass `_headers` and `_redirects`.)
 
 Any other static host works too: upload the `dist/` folder.
 

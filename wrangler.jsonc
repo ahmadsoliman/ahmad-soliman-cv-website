@@ -5,5 +5,7 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Lets Workers Builds upload preview versions for pull requests / non-main branches.
+  "previews": {}
 }
