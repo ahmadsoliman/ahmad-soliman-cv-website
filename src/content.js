@@ -297,6 +297,15 @@ export const skills = [
 
 export const projects = [
   {
+    name: 'PlayChessBooks',
+    period: '2026',
+    context: 'Personal project · Open source',
+    href: 'https://playchessbooks.site/',
+    description:
+      'Web app that turns a photo of a chess book page into an interactive lesson. It reads the board and the author’s moves, lays the variations out as a move tree with the author’s notes, and lets you guess the moves or play the position against Stockfish in the browser.',
+    stack: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Stockfish'],
+  },
+  {
     name: 'Ludian Advisors Client Portal & Website',
     period: '2025 – 2026',
     context: 'SaltAndWisdom',
